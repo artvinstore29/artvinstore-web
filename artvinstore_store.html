@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtvinStore // Premium Digital Top-Up Hub</title>
+    
+    <!-- External CSS & Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AnimeJS for fluid animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        space: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#050508',
+                            surface: '#0f0f18',
+                            surfaceLight: '#181826',
+                            primary: '#00f0ff',
+                            secondary: '#ff007f',
+                            success: '#39ff14',
+                            warning: '#ffb000'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050508;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 240, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 127, 0.05) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        /* Cyberpunk futuristic scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050508;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #181826;
+            border-radius: 4px;
+            border: 2px solid #050508;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f0ff;
+        }
+
+        /* Glassmorphism utility card */
+        .glass-panel {
+            background: rgba(15, 15, 24, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .cyber-glow-primary:hover {
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+            border-color: rgba(0, 240, 255, 0.5);
+        }
+        
+        .cyber-glow-secondary:hover {
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.25);
+            border-color: rgba(255, 0, 127, 0.5);
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-100 min-h-screen relative pb-16">
+
+    <!-- Ambient Grid Canvas Overlay -->
+    <div class="fixed inset-0 pointer-events-none opacity-20 z-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:32px_32px]"></div>
+
+    <!-- Dynamic Toast Notification Container -->
+    <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Header/Navigation Bar -->
+    <header class="sticky top-0 z-40 w-full glass-panel border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="resetFilters()">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyber-primary to-cyber-secondary flex items-center justify-center shadow-[0_0_15px_rgba(0,240,255,0.4)]">
+                    <i class="fa-solid fa-bolt text-lg text-cyber-bg"></i>
+                </div>
+                <div>
+                    <span id="navBrandName" class="font-space font-bold text-xl tracking-wider text-white">ARTVIN<span class="text-cyber-primary">STORE</span></span>
+                    <p class="text-[10px] uppercase tracking-widest text-slate-400">Instantly Upgraded</p>
+                </div>
+            </div>
+
+            <!-- Header Action buttons -->
+            <div class="flex items-center gap-4">
+                <button onclick="toggleConfigPanel()" class="flex items-center gap-2 px-4 h-11 rounded-xl glass-panel text-xs uppercase tracking-wider font-semibold text-cyber-primary hover:bg-cyber-primary/10 transition-all border border-cyber-primary/30 active:scale-95">
+                    <i class="fa-solid fa-sliders text-sm"></i>
+                    <span class="hidden md:inline">Admin Panel</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 relative z-10 flex flex-col gap-10">
+
+        <!-- Hero Section Banner -->
+        <section class="glass-panel rounded-3xl p-6 md:p-10 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8 border border-white/5 shadow-2xl">
+            <!-- Backlight Glows -->
+            <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-cyber-primary opacity-10 blur-[80px] pointer-events-none"></div>
+            <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-cyber-secondary opacity-10 blur-[80px] pointer-events-none"></div>
+
+            <div class="max-w-lg space-y-4 text-center md:text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyber-primary/10 text-xs font-semibold tracking-wider text-cyber-primary uppercase border border-cyber-primary/20">
+                    <span class="w-2 h-2 rounded-full bg-cyber-primary animate-ping"></span> Live & Encrypted Gateway
+                </div>
+                <h1 class="text-3xl md:text-5xl font-space font-bold tracking-tight leading-tight">
+                    Power Up Your <br class="hidden md:block">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-primary to-cyber-secondary">Digital Arsenal</span>
+                </h1>
+                <p id="heroSubtitle" class="text-slate-400 text-sm md:text-base">Instant vouchers, game currency top-ups, and subscription packages safely authenticated in seconds.</p>
+            </div>
+
+            <!-- Search Area Block -->
+            <div class="w-full md:max-w-md bg-cyber-bg/60 p-5 rounded-2xl border border-white/10 flex flex-col gap-3">
+                <label class="text-xs uppercase tracking-widest text-slate-400 font-bold"><i class="fa-solid fa-magnifying-glass mr-2"></i>Find Your Channel</label>
+                <div class="relative">
+                    <input id="searchBar" type="text" oninput="handleSearch()" placeholder="Search mobile legends, steam, Roblox..." class="w-full h-12 bg-cyber-surfaceLight/80 border border-white/10 rounded-xl px-4 text-sm text-white focus:border-cyber-primary outline-none transition-all placeholder-slate-500">
+                    <div class="absolute right-3 top-3.5 text-slate-500 pointer-events-none text-sm"><i class="fa-solid fa-magnifying-glass"></i></div>
+                </div>
+                <div class="flex gap-2 flex-wrap">
+                    <button onclick="filterCategory('all')" id="cat-all" class="category-btn active px-3 py-1.5 rounded-lg text-xs font-bold uppercase transition-all bg-cyber-primary text-cyber-bg">All</button>
+                    <button onclick="filterCategory('games')" id="cat-games" class="category-btn px-3 py-1.5 rounded-lg text-xs font-bold uppercase transition-all bg-cyber-surfaceLight text-slate-300 hover:text-white">Games</button>
+                    <button onclick="filterCategory('vouchers')" id="cat-vouchers" class="category-btn px-3 py-1.5 rounded-lg text-xs font-bold uppercase transition-all bg-cyber-surfaceLight text-slate-300 hover:text-white">Vouchers</button>
+                    <button onclick="filterCategory('ewallet')" id="cat-ewallet" class="category-btn px-3 py-1.5 rounded-lg text-xs font-bold uppercase transition-all bg-cyber-surfaceLight text-slate-300 hover:text-white">E-Wallet</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Grid Section -->
+        <section class="space-y-6">
+            <div class="flex items-center justify-between border-b border-white/5 pb-4">
+                <h2 class="font-space font-bold text-xl tracking-wider text-white"><span class="text-cyber-primary">☠</span> AVAILABLE SERVICES</h2>
+                <span id="serviceCounter" class="text-xs font-mono text-slate-400">Loading channels...</span>
+            </div>
+
+            <!-- Symmetrical dynamic service grid -->
+            <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                <!-- Javascript dynamically injects the responsive cards here -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Interactive Drawer Side checkout panel -->
+    <div id="checkoutPanel" class="fixed inset-0 z-50 overflow-hidden hidden" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 overflow-hidden">
+            <!-- Background overlay -->
+            <div onclick="closeCheckoutPanel()" class="absolute inset-0 bg-cyber-bg/85 backdrop-filter backdrop-blur-md transition-opacity"></div>
+
+            <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10">
+                <div class="pointer-events-auto w-screen max-w-md">
+                    <div class="flex h-full flex-col overflow-y-scroll bg-cyber-surface shadow-2xl border-l border-white/10">
+                        
+                        <!-- Panel Header -->
+                        <div class="px-6 py-6 border-b border-white/5 flex items-center justify-between bg-cyber-bg/50">
+                            <div class="flex items-center gap-3">
+                                <div id="checkoutLogo" class="w-10 h-10 rounded-xl bg-cyber-primary/20 flex items-center justify-center border border-cyber-primary/50 text-cyber-primary">
+                                    <i class="fa-solid fa-gamepad"></i>
+                                </div>
+                                <div>
+                                    <h2 id="checkoutTitle" class="font-space font-bold text-lg text-white">Item Topup</h2>
+                                    <span id="checkoutCategory" class="text-[10px] uppercase tracking-widest text-cyber-primary">Category</span>
+                                </div>
+                            </div>
+                            <button onclick="closeCheckoutPanel()" class="w-8 h-8 rounded-lg glass-panel hover:bg-cyber-secondary/10 hover:text-cyber-secondary flex items-center justify-center transition-all">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+
+                        <!-- Panel Body (Forms & Options) -->
+                        <div class="flex-1 py-6 px-6 space-y-6">
+                            
+                            <!-- Step 1: Account Credentials -->
+                            <div class="space-y-3">
+                                <label class="block text-xs uppercase tracking-widest text-slate-400 font-bold"><span class="text-cyber-primary">01.</span> Account Credentials</label>
+                                <div class="grid grid-cols-3 gap-3">
+                                    <div class="col-span-2">
+                                        <input id="userIdInput" type="text" placeholder="User ID / Nickname" class="w-full h-11 bg-cyber-surfaceLight border border-white/10 rounded-xl px-4 text-sm text-white focus:border-cyber-primary outline-none transition-all">
+                                    </div>
+                                    <div class="col-span-1">
+                                        <input id="zoneIdInput" type="text" placeholder="Zone ID" class="w-full h-11 bg-cyber-surfaceLight border border-white/10 rounded-xl px-3 text-center text-sm text-white focus:border-cyber-primary outline-none transition-all">
+                                    </div>
+                                </div>
+                                <p class="text-[10px] text-slate-500">Ensure account credentials are correct. System processes commands instantly.</p>
+                            </div>
+
+                            <!-- Step 2: Denomination selection packages -->
+                            <div class="space-y-3">
+                                <label class="block text-xs uppercase tracking-widest text-slate-400 font-bold"><span class="text-cyber-primary">02.</span> Select Package Amount</label>
+                                <div id="denomContainer" class="grid grid-cols-2 gap-3">
+                                    <!-- Dynamic elements go here -->
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Payment channel gate selection -->
+                            <div class="space-y-3">
+                                <label class="block text-xs uppercase tracking-widest text-slate-400 font-bold"><span class="text-cyber-primary">03.</span> Secure Payment Method</label>
+                                <div id="paymentContainer" class="space-y-2">
+                                    <!-- Dynamic payment elements -->
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Panel Footer (Pricing and trigger) -->
+                        <div class="border-t border-white/5 bg-cyber-bg/50 px-6 py-6 space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs uppercase tracking-widest text-slate-400">Total Bill</span>
+                                <span id="checkoutTotal" class="text-2xl font-space font-bold text-cyber-primary">$0.00</span>
+                            </div>
+                            <button onclick="processOrderCheckout()" class="w-full h-12 rounded-xl bg-gradient-to-r from-cyber-primary to-cyber-secondary text-cyber-bg font-space font-bold tracking-wider uppercase transition-all shadow-lg hover:shadow-cyber-primary/20 active:scale-95 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-credit-card"></i> Pay & Execute topup
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Transaction Receipt Modal -->
+    <div id="receiptModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+        <div onclick="closeReceiptModal()" class="absolute inset-0 bg-cyber-bg/90 backdrop-filter backdrop-blur-md"></div>
+        <div class="relative glass-panel rounded-3xl max-w-sm w-full p-6 border border-cyber-success/30 shadow-[0_0_50px_rgba(57,255,20,0.1)] overflow-hidden">
+            <!-- Neon background blur -->
+            <div class="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-cyber-success opacity-10 blur-2xl pointer-events-none"></div>
+
+            <div class="text-center space-y-4">
+                <div class="w-14 h-14 rounded-full bg-cyber-success/20 border border-cyber-success flex items-center justify-center text-cyber-success text-2xl mx-auto shadow-[0_0_15px_rgba(57,255,20,0.3)] animate-bounce">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div>
+                    <h3 class="font-space font-bold text-xl text-white">Top-Up Processing</h3>
+                    <p class="text-[10px] uppercase tracking-widest text-cyber-success">Secure Transaction Initiated</p>
+                </div>
+            </div>
+
+            <div class="mt-6 bg-cyber-bg/60 rounded-2xl p-4 border border-white/5 space-y-3 font-mono text-xs">
+                <div class="flex justify-between text-slate-400"><span>System Ticket:</span><span id="receiptTicket" class="text-white">#AV-78482</span></div>
+                <div class="flex justify-between text-slate-400"><span>Channel:</span><span id="receiptChannel" class="text-white">Mobile Legends</span></div>
+                <div class="flex justify-between text-slate-400"><span>Account ID:</span><span id="receiptId" class="text-white">93847293 (2041)</span></div>
+                <div class="flex justify-between text-slate-400"><span>Package Selected:</span><span id="receiptPackage" class="text-white">86 Diamonds</span></div>
+                <div class="flex justify-between text-slate-400"><span>Via Channel:</span><span id="receiptMethod" class="text-white font-bold uppercase text-cyber-primary">QRIS</span></div>
+                <hr class="border-white/5">
+                <div class="flex justify-between text-slate-400 text-sm"><span>Total Paid:</span><span id="receiptPaid" class="text-cyber-success font-bold">$4.99</span></div>
+            </div>
+
+            <p class="text-[10px] text-center text-slate-500 mt-4 leading-relaxed">Top-up requests are executed immediately. It may take up to 2-5 minutes depending on system latency.</p>
+
+            <div class="mt-6 flex gap-3">
+                <button onclick="copyReceiptText()" class="flex-1 h-11 rounded-xl glass-panel text-xs uppercase tracking-wider font-semibold hover:bg-white/5 transition-all text-slate-300">
+                    <i class="fa-solid fa-copy mr-1.5"></i> Copy Receipt
+                </button>
+                <button onclick="closeReceiptModal()" class="flex-1 h-11 rounded-xl bg-cyber-success text-cyber-bg font-space font-bold text-xs uppercase tracking-wider transition-all hover:bg-emerald-400">
+                    Finish Shop
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customizer Panel / Admin Console Slide Over Drawer -->
+    <div id="configPanel" class="fixed inset-y-0 left-0 max-w-full pr-10 z-50 flex hidden">
+        <div class="w-screen max-w-md bg-cyber-surface border-r border-white/10 shadow-2xl flex flex-col h-full overflow-hidden">
+            <!-- Header -->
+            <div class="px-6 py-6 border-b border-white/5 bg-cyber-bg/50 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-cyber-secondary/20 flex items-center justify-center border border-cyber-secondary/50 text-cyber-secondary shadow-[0_0_10px_rgba(255,0,127,0.2)]">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-space font-bold text-lg text-white">Dashboard Controller</h2>
+                        <span class="text-[10px] uppercase tracking-widest text-cyber-secondary">Manage Portal Items & Branding</span>
+                    </div>
+                </div>
+                <button onclick="toggleConfigPanel()" class="w-8 h-8 rounded-lg glass-panel hover:bg-cyber-secondary/10 hover:text-cyber-secondary flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Scrollable Body content -->
+            <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                <!-- Config Section 1: Brand Info -->
+                <div class="space-y-4">
+                    <h3 class="text-xs uppercase tracking-widest text-cyber-secondary font-bold border-b border-white/5 pb-1"><i class="fa-solid fa-signature mr-2"></i>Portal Customizer</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="space-y-1">
+                            <label class="text-[10px] uppercase text-slate-400 font-bold">Portal Name</label>
+                            <input id="cfgBrand" type="text" class="w-full h-10 bg-cyber-surfaceLight border border-white/10 rounded-lg px-3 text-xs text-white outline-none focus:border-cyber-primary">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] uppercase text-slate-400 font-bold">Subtitle Theme</label>
+                            <input id="cfgSubtitle" type="text" class="w-full h-10 bg-cyber-surfaceLight border border-white/10 rounded-lg px-3 text-xs text-white outline-none focus:border-cyber-primary">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Config Section 2: Catalog Products manager -->
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between border-b border-white/5 pb-1">
+                        <h3 class="text-xs uppercase tracking-widest text-cyber-secondary font-bold"><i class="fa-solid fa-cubes mr-2"></i>Product Database</h3>
+                        <button onclick="addNewProductPrompt()" class="text-[10px] font-bold uppercase text-cyber-primary hover:underline"><i class="fa-solid fa-plus mr-1"></i>Add New Game</button>
+                    </div>
+                    <div id="cfgCatalogList" class="space-y-2">
+                        <!-- Javascript injects active items database here -->
+                    </div>
+                </div>
+
+                <!-- Config Section 3: Denominations Manager -->
+                <div class="space-y-4">
+                    <h3 class="text-xs uppercase tracking-widest text-cyber-secondary font-bold border-b border-white/5 pb-1"><i class="fa-solid fa-tags mr-2"></i>Voucher Denominations</h3>
+                    <div id="cfgDenomsList" class="space-y-2">
+                        <!-- Dynamic items config list -->
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer Action Controls -->
+            <div class="p-6 border-t border-white/5 bg-cyber-bg/50 grid grid-cols-2 gap-3">
+                <button onclick="resetDefaults()" class="h-12 rounded-xl glass-panel text-xs uppercase tracking-wider font-semibold text-slate-300 hover:bg-white/5">
+                    Reset Factory
+                </button>
+                <button onclick="saveAdminChanges()" class="h-12 rounded-xl bg-cyber-secondary text-white font-space font-bold text-xs uppercase tracking-wider hover:bg-pink-600 transition-all shadow-[0_0_15px_rgba(255,0,127,0.3)]">
+                    Commit Changes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Default Global Application State
+        let storeConfig = {
+            brandName: "ARTVIN",
+            brandAccent: "STORE",
+            subtitle: "Instantly secure vouchers, codes, currency packages, and e-wallets in just moments.",
+            products: [
+                { id: "mlbb", name: "Mobile Legends", category: "games", subtitle: "Moonton Diamonds", icon: "fa-solid fa-shield-halved", color: "from-blue-600/20 to-cyan-500/20 border-cyan-500/30" },
+                { id: "freefire", name: "Free Fire", category: "games", subtitle: "Garena Diamonds", icon: "fa-solid fa-fire", color: "from-orange-600/20 to-red-500/20 border-red-500/30" },
+                { id: "pubg", name: "PUBG Mobile", category: "games", subtitle: "Unknown Cash UC", icon: "fa-solid fa-person-rifle", color: "from-amber-600/20 to-yellow-500/20 border-yellow-500/30" },
+                { id: "genshin", name: "Genshin Impact", category: "games", subtitle: "Genesis Crystals", icon: "fa-solid fa-wand-magic-sparkles", color: "from-purple-600/20 to-indigo-500/20 border-indigo-500/30" },
+                { id: "steam", name: "Steam Wallet", category: "vouchers", subtitle: "Instant Global Code", icon: "fa-brands fa-steam", color: "from-slate-700/40 to-slate-500/20 border-slate-500/30" },
+                { id: "roblox", name: "Robux Voucher", category: "vouchers", subtitle: "Digital Gift Code", icon: "fa-solid fa-cube", color: "from-red-600/20 to-rose-400/20 border-rose-400/30" },
+                { id: "dana", name: "Dana E-Wallet", category: "ewallet", subtitle: "Instant Wallet Balance", icon: "fa-solid fa-wallet", color: "from-blue-600/20 to-sky-400/20 border-sky-400/30" },
+                { id: "gopay", name: "Gopay Balance", category: "ewallet", subtitle: "Digital Pocket Cash", icon: "fa-solid fa-credit-card", color: "from-emerald-600/20 to-teal-400/20 border-teal-400/30" }
+            ],
+            denoms: [
+                { id: "d1", name: "Starter Tier", desc: "Basic Package", qty: "50 Units", value: 1.99 },
+                { id: "d2", name: "Elite Tier", desc: "Common Tier Value", qty: "100 Units", value: 3.99 },
+                { id: "d3", name: "Champion Tier", desc: "High Valency Unit", qty: "250 Units", value: 8.99 },
+                { id: "d4", name: "Overlord Chest", desc: "Most Value Pack", qty: "500 Units", value: 16.99 }
+            ]
+        };
+
+        const paymentMethods = [
+            { id: "qris", name: "QRIS", desc: "Scan and Pay instantly with barcode", fee: 0.00, logo: "fa-solid fa-qrcode" },
+            { id: "dana", name: "Dana", desc: "E-wallet processing directly", fee: 0.10, logo: "fa-solid fa-wallet" },
+            { id: "ovo", name: "OVO Pay", desc: "OVO digital secure checkouts", fee: 0.10, logo: "fa-solid fa-credit-card" },
+            { id: "gopay", name: "Gopay", desc: "Fast execution balance engine", fee: 0.15, logo: "fa-solid fa-vault" }
+        ];
+
+        // Active runtime variables
+        let selectedCategory = "all";
+        let activeQuery = "";
+        let selectedProduct = null;
+        let selectedDenom = null;
+        let selectedPayment = null;
+
+        // Initialize state on boot up loading
+        function initApp() {
+            // Load custom stored data if exists
+            const savedData = localStorage.getItem('nexus_charge_state');
+            if (savedData) {
+                try {
+                    storeConfig = JSON.parse(savedData);
+                } catch(e) {
+                    console.error("Config load corruption, resetting back to core standard layout.", e);
+                }
+            }
+
+            // Sync visual titles & static assets
+            document.getElementById('navBrandName').innerHTML = `${storeConfig.brandName}<span class="text-cyber-primary">${storeConfig.brandAccent}</span>`;
+            document.getElementById('heroSubtitle').textContent = storeConfig.subtitle;
+
+            // Trigger reactive renders
+            renderProducts();
+            renderAdminView();
+        }
+
+        // Generate customized notification alerts without blocking UI
+        function showToast(message, type = "primary") {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            
+            let colorBorder = "border-cyber-primary text-cyber-primary bg-cyber-primary/10";
+            let icon = "fa-info-circle";
+            if (type === "success") {
+                colorBorder = "border-cyber-success text-cyber-success bg-cyber-success/10";
+                icon = "fa-check-circle";
+            } else if (type === "error") {
+                colorBorder = "border-cyber-secondary text-cyber-secondary bg-cyber-secondary/10";
+                icon = "fa-triangle-exclamation";
+            }
+
+            toast.className = `flex items-center gap-3 px-4 py-3 rounded-xl border ${colorBorder} backdrop-blur-md shadow-lg font-space font-medium text-xs uppercase tracking-wider transition-all duration-300 transform translate-x-20 opacity-0 pointer-events-auto`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-sm"></i> <span>${message}</span>`;
+            
+            container.appendChild(toast);
+
+            // Animate In with anime.js
+            anime({
+                targets: toast,
+                translateX: 0,
+                opacity: 1,
+                duration: 500,
+                easing: 'easeOutQuart',
+                complete: () => {
+                    setTimeout(() => {
+                        anime({
+                            targets: toast,
+                            translateX: 100,
+                            opacity: 0,
+                            duration: 500,
+                            easing: 'easeInBack',
+                            complete: () => {
+                                toast.remove();
+                            }
+                        });
+                    }, 4000);
+                }
+            });
+        }
+
+        // Filter elements inside product matrix dynamically
+        function filterCategory(category) {
+            selectedCategory = category;
+            
+            // Toggle active status badges on search parameters
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-cyber-primary', 'text-cyber-bg');
+                btn.classList.add('bg-cyber-surfaceLight', 'text-slate-300');
+            });
+
+            const activeBtn = document.getElementById(`cat-${category}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-cyber-surfaceLight', 'text-slate-300');
+                activeBtn.classList.add('active', 'bg-cyber-primary', 'text-cyber-bg');
+            }
+
+            renderProducts();
+        }
+
+        function handleSearch() {
+            activeQuery = document.getElementById('searchBar').value.toLowerCase().trim();
+            renderProducts();
+        }
+
+        function resetFilters() {
+            document.getElementById('searchBar').value = "";
+            activeQuery = "";
+            filterCategory('all');
+        }
+
+        // Render dynamic product cards symmetrically
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = "";
+
+            const filtered = storeConfig.products.filter(p => {
+                const matchesCat = (selectedCategory === "all" || p.category === selectedCategory);
+                const matchesSearch = p.name.toLowerCase().includes(activeQuery) || p.subtitle.toLowerCase().includes(activeQuery);
+                return matchesCat && matchesSearch;
+            });
+
+            // Update header info counter
+            document.getElementById('serviceCounter').textContent = `[ ${filtered.length} Channels found ]`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-12 text-center space-y-3">
+                        <div class="text-3xl text-slate-600"><i class="fa-solid fa-box-open"></i></div>
+                        <h3 class="font-space font-bold text-lg text-slate-400">Zero Channels Match Your Search</h3>
+                        <p class="text-xs text-slate-500">Modify keywords or use our filter categories above.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach((p, idx) => {
+                const card = document.createElement('div');
+                card.className = "glass-panel rounded-2xl p-5 cursor-pointer relative overflow-hidden transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between hover:shadow-xl cyber-glow-primary group";
+                card.onclick = () => openCheckoutPanel(p);
+
+                // Setup card html structure
+                card.innerHTML = `
+                    <div class="absolute inset-0 bg-gradient-to-br ${p.color || 'from-cyan-500/10 to-transparent border-cyan-500/20'} opacity-10 group-hover:opacity-20 transition-all"></div>
+                    <div class="relative z-10 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[9px] font-mono tracking-widest text-cyber-primary bg-cyber-primary/10 border border-cyber-primary/20 px-2 py-0.5 rounded-full uppercase">${p.category}</span>
+                            <span class="text-slate-600 text-xs font-mono">#0${idx + 1}</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-xl bg-cyber-surfaceLight flex items-center justify-center text-cyber-primary border border-white/5 text-lg group-hover:scale-110 transition-transform">
+                                <i class="${p.icon || 'fa-solid fa-gamepad'}"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-space font-bold text-sm text-white tracking-wide">${p.name}</h3>
+                                <p class="text-[10px] text-slate-400">${p.subtitle}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative z-10 pt-5 flex items-center justify-between text-[11px] font-bold text-slate-400 border-t border-white/5 mt-4">
+                        <span>Topup Instant</span>
+                        <span class="text-cyber-primary flex items-center gap-1 group-hover:translate-x-1 transition-transform">Deploy <i class="fa-solid fa-circle-arrow-right"></i></span>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Drawer slider open triggers
+        function openCheckoutPanel(product) {
+            selectedProduct = product;
+            selectedDenom = null;
+            selectedPayment = null;
+
+            // Set content tags
+            document.getElementById('checkoutTitle').textContent = product.name;
+            document.getElementById('checkoutCategory').textContent = product.category;
+            
+            // Set logo style dynamically
+            const logo = document.getElementById('checkoutLogo');
+            logo.innerHTML = `<i class="${product.icon}"></i>`;
+
+            // Reset input values
+            document.getElementById('userIdInput').value = "";
+            document.getElementById('zoneIdInput').value = "";
+
+            // Render selectable denomination tiers
+            renderDenominations();
+            
+            // Render payments list
+            renderPayments();
+
+            // Refresh price calculation text
+            updateTotal();
+
+            // Open Checkout Drawer with anime.js transition
+            const panel = document.getElementById('checkoutPanel');
+            panel.classList.remove('hidden');
+            anime({
+                targets: '#checkoutPanel .pointer-events-auto',
+                translateX: ['100%', '0%'],
+                opacity: [0, 1],
+                duration: 600,
+                easing: 'easeOutQuint'
+            });
+        }
+
+        function closeCheckoutPanel() {
+            anime({
+                targets: '#checkoutPanel .pointer-events-auto',
+                translateX: '100%',
+                opacity: 0,
+                duration: 400,
+                easing: 'easeInBack',
+                complete: () => {
+                    document.getElementById('checkoutPanel').classList.add('hidden');
+                }
+            });
+        }
+
+        // Render checkout interactive package card options
+        function renderDenominations() {
+            const container = document.getElementById('denomContainer');
+            container.innerHTML = "";
+
+            storeConfig.denoms.forEach(d => {
+                const btn = document.createElement('div');
+                btn.className = "bg-cyber-surfaceLight border border-white/5 rounded-xl p-3 cursor-pointer transition-all hover:bg-white/5 hover:border-white/20 select-none flex flex-col justify-between h-20 relative overflow-hidden";
+                btn.onclick = () => {
+                    selectedDenom = d;
+                    // Trigger border selection indicators
+                    document.querySelectorAll('.denom-card-sel').forEach(el => el.classList.add('hidden'));
+                    btn.querySelector('.denom-card-sel').classList.remove('hidden');
+                    updateTotal();
+                };
+
+                btn.innerHTML = `
+                    <div class="denom-card-sel absolute inset-0 border-2 border-cyber-primary rounded-xl pointer-events-none hidden"></div>
+                    <div>
+                        <h4 class="font-bold text-xs text-white leading-none">${d.qty}</h4>
+                        <p class="text-[9px] text-slate-400 mt-1">${d.desc}</p>
+                    </div>
+                    <span class="text-xs font-mono font-bold text-cyber-primary">$${d.value.toFixed(2)}</span>
+                `;
+
+                container.appendChild(btn);
+            });
+        }
+
+        // Render selectable payments array
+        function renderPayments() {
+            const container = document.getElementById('paymentContainer');
+            container.innerHTML = "";
+
+            paymentMethods.forEach(p => {
+                const item = document.createElement('div');
+                item.className = "bg-cyber-surfaceLight border border-white/5 rounded-xl p-3 cursor-pointer transition-all hover:bg-white/5 hover:border-white/15 flex items-center justify-between select-none relative";
+                item.onclick = () => {
+                    selectedPayment = p;
+                    document.querySelectorAll('.pay-card-sel').forEach(el => el.classList.add('hidden'));
+                    item.querySelector('.pay-card-sel').classList.remove('hidden');
+                    updateTotal();
+                };
+
+                item.innerHTML = `
+                    <div class="pay-card-sel absolute inset-0 border-2 border-cyber-primary rounded-xl pointer-events-none hidden"></div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-cyber-bg border border-white/5 flex items-center justify-center text-slate-400 text-xs">
+                            <i class="${p.logo}"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-xs text-white">${p.name}</h4>
+                            <p class="text-[9px] text-slate-400">${p.desc}</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="block text-[10px] font-mono font-bold text-slate-300">Fee +$${p.fee.toFixed(2)}</span>
+                    </div>
+                `;
+
+                container.appendChild(item);
+            });
+        }
+
+        // Calculate checkout dynamic total sum in real-time
+        function updateTotal() {
+            let sum = 0.00;
+            if (selectedDenom) {
+                sum += selectedDenom.value;
+            }
+            if (selectedPayment) {
+                sum += selectedPayment.fee;
+            }
+            
+            document.getElementById('checkoutTotal').textContent = `$${sum.toFixed(2)}`;
+        }
+
+        // Execute topup request flow with safety constraints
+        function processOrderCheckout() {
+            const userId = document.getElementById('userIdInput').value.trim();
+            const zoneId = document.getElementById('zoneIdInput').value.trim();
+
+            if (!userId) {
+                showToast("ID Akun tidak boleh kosong!", "error");
+                return;
+            }
+            if (!selectedDenom) {
+                showToast("Pilih nominal paket denominasi!", "error");
+                return;
+            }
+            if (!selectedPayment) {
+                showToast("Pilih saluran metode pembayaran!", "error");
+                return;
+            }
+
+            // Close checkout drawer
+            closeCheckoutPanel();
+
+            // Populate invoice receipts elements
+            const randomTicket = "#AV-" + Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('receiptTicket').textContent = randomTicket;
+            document.getElementById('receiptChannel').textContent = selectedProduct.name;
+            document.getElementById('receiptId').textContent = zoneId ? `${userId} (${zoneId})` : userId;
+            document.getElementById('receiptPackage').textContent = selectedDenom.qty;
+            document.getElementById('receiptMethod').textContent = selectedPayment.name;
+            
+            const totalBill = selectedDenom.value + selectedPayment.fee;
+            document.getElementById('receiptPaid').textContent = `$${totalBill.toFixed(2)}`;
+
+            // Launch successful checkout receipt modal
+            setTimeout(() => {
+                const modal = document.getElementById('receiptModal');
+                modal.classList.remove('hidden');
+                anime({
+                    targets: '#receiptModal .relative',
+                    scale: [0.8, 1],
+                    opacity: [0, 1],
+                    duration: 500,
+                    easing: 'easeOutQuint'
+                });
+                showToast("Topup diproses secara instan!", "success");
+            }, 300);
+        }
+
+        function closeReceiptModal() {
+            anime({
+                targets: '#receiptModal .relative',
+                scale: 0.8,
+                opacity: 0,
+                duration: 300,
+                easing: 'easeInBack',
+                complete: () => {
+                    document.getElementById('receiptModal').classList.add('hidden');
+                }
+            });
+        }
+
+        // Clipboard copy processing
+        function copyReceiptText() {
+            const ticket = document.getElementById('receiptTicket').textContent;
+            const channel = document.getElementById('receiptChannel').textContent;
+            const pid = document.getElementById('receiptId').textContent;
+            const pkg = document.getElementById('receiptPackage').textContent;
+            const paid = document.getElementById('receiptPaid').textContent;
+
+            const copyBuffer = `ARTVINSTORE RECEIPT\n----------------------\nTicket: ${ticket}\nProduct: ${channel}\nAccount ID: ${pid}\nItem Package: ${pkg}\nTotal Paid: ${paid}\n\nStatus: Processing Instantly`;
+
+            const el = document.createElement('textarea');
+            el.value = copyBuffer;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            showToast("Receipt copied to clipboard!", "success");
+        }
+
+        // Admin Config Controllers
+        function toggleConfigPanel() {
+            const panel = document.getElementById('configPanel');
+            if (panel.classList.contains('hidden')) {
+                panel.classList.remove('hidden');
+                anime({
+                    targets: '#configPanel',
+                    translateX: ['-100%', '0%'],
+                    duration: 500,
+                    easing: 'easeOutQuart'
+                });
+                loadAdminInputs();
+            } else {
+                anime({
+                    targets: '#configPanel',
+                    translateX: '-100%',
+                    duration: 400,
+                    easing: 'easeInBack',
+                    complete: () => {
+                        panel.classList.add('hidden');
+                    }
+                });
+            }
+        }
+
+        function loadAdminInputs() {
+            document.getElementById('cfgBrand').value = `${storeConfig.brandName} ${storeConfig.brandAccent}`.trim();
+            document.getElementById('cfgSubtitle').value = storeConfig.subtitle;
+
+            // Render Product database manager list
+            const list = document.getElementById('cfgCatalogList');
+            list.innerHTML = "";
+
+            storeConfig.products.forEach((p, idx) => {
+                const item = document.createElement('div');
+                item.className = "flex items-center justify-between p-2.5 bg-cyber-bg rounded-lg border border-white/5";
+                item.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded bg-cyber-surface flex items-center justify-center text-xs text-cyber-primary"><i class="${p.icon}"></i></div>
+                        <div>
+                            <h4 class="text-xs font-bold text-white line-clamp-1">${p.name}</h4>
+                            <p class="text-[8px] uppercase tracking-wider text-slate-500">${p.category}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <button onclick="editProductPrompt(${idx})" class="w-7 h-7 rounded bg-white/5 text-[10px] text-slate-400 hover:text-cyber-primary flex items-center justify-center transition-all"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="deleteProduct(${idx})" class="w-7 h-7 rounded bg-cyber-secondary/10 text-[10px] text-cyber-secondary hover:bg-cyber-secondary/20 flex items-center justify-center transition-all"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+
+            // Render Denomination config list
+            const denomList = document.getElementById('cfgDenomsList');
+            denomList.innerHTML = "";
+
+            storeConfig.denoms.forEach((d, idx) => {
+                const item = document.createElement('div');
+                item.className = "flex items-center gap-2 bg-cyber-bg p-2.5 rounded-lg border border-white/5";
+                item.innerHTML = `
+                    <input type="text" value="${d.qty}" onchange="updateDenomText(${idx}, 'qty', this.value)" class="w-1/3 bg-cyber-surfaceLight border border-white/5 rounded px-2 py-1 text-[10px] text-white">
+                    <input type="text" value="${d.desc}" onchange="updateDenomText(${idx}, 'desc', this.value)" class="w-1/3 bg-cyber-surfaceLight border border-white/5 rounded px-2 py-1 text-[10px] text-white">
+                    <div class="w-1/3 flex items-center gap-1">
+                        <span class="text-[10px] text-slate-500">$</span>
+                        <input type="number" step="0.01" value="${d.value}" onchange="updateDenomText(${idx}, 'value', parseFloat(this.value) || 0)" class="w-full bg-cyber-surfaceLight border border-white/5 rounded px-2 py-1 text-[10px] text-cyber-primary font-bold">
+                    </div>
+                `;
+                denomList.appendChild(item);
+            });
+        }
+
+        // Live config database mutations
+        function updateDenomText(idx, key, val) {
+            storeConfig.denoms[idx][key] = val;
+        }
+
+        function deleteProduct(idx) {
+            storeConfig.products.splice(idx, 1);
+            loadAdminInputs();
+        }
+
+        function editProductPrompt(idx) {
+            const p = storeConfig.products[idx];
+            const name = prompt("Edit Game/Product Name:", p.name);
+            if (name === null) return;
+            const subtitle = prompt("Edit Package Description (e.g. Diamonds):", p.subtitle);
+            if (subtitle === null) return;
+
+            p.name = name.trim() || p.name;
+            p.subtitle = subtitle.trim() || p.subtitle;
+
+            loadAdminInputs();
+        }
+
+        function addNewProductPrompt() {
+            const name = prompt("Enter Game/Voucher Brand Name:", "Valorant Points");
+            if (!name) return;
+            const subtitle = prompt("Voucher currency description:", "Riot Points");
+            if (!subtitle) return;
+            const category = prompt("Type Category (games, vouchers, ewallet):", "games");
+            if (!category) return;
+
+            const iconClass = "fa-solid fa-gamepad";
+            const randomColor = "from-indigo-600/20 to-purple-500/20 border-purple-500/30";
+
+            storeConfig.products.push({
+                id: "custom_" + Date.now(),
+                name: name.trim(),
+                subtitle: subtitle.trim(),
+                category: category.trim().toLowerCase(),
+                icon: iconClass,
+                color: randomColor
+            });
+
+            loadAdminInputs();
+        }
+
+        function saveAdminChanges() {
+            // Apply brand customized strings
+            const brandInput = document.getElementById('cfgBrand').value.trim();
+            const subtitleInput = document.getElementById('cfgSubtitle').value.trim();
+
+            const words = brandInput.split(" ");
+            storeConfig.brandName = words[0] || "ARTVIN";
+            storeConfig.brandAccent = words.slice(1).join(" ") || "STORE";
+            storeConfig.subtitle = subtitleInput || storeConfig.subtitle;
+
+            // Commit to active storage
+            localStorage.setItem('nexus_charge_state', JSON.stringify(storeConfig));
+
+            // Sync visual panels
+            initApp();
+
+            // Toggle admin side panel shut
+            toggleConfigPanel();
+
+            showToast("Database and branding committed!", "success");
+        }
+
+        function resetDefaults() {
+            if (confirm("Reset database to standard factory state? All custom games will be deleted.")) {
+                localStorage.removeItem('nexus_charge_state');
+                location.reload();
+            }
+        }
+
+        function renderAdminView() {
+            // Placeholder trigger sync inside dashboard lists
+        }
+
+        // Initialize state engine on window mount
+        window.onload = function() {
+            initApp();
+        };
+    </script>
+</body>
+</html>
